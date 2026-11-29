@@ -490,6 +490,11 @@
   border-radius: 4px;
   background: var(--paper);
   font-size: 0.875rem;
+  transition: border-color 0.2s ease;
+}
+
+.skills .tags li:hover {
+  border-color: var(--ink);
 }
 
 /* ---------- 프로젝트 목록 ---------- */
@@ -534,6 +539,7 @@
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -542,6 +548,34 @@
   border: 1px solid var(--line);
   border-radius: 6px;
   background: var(--paper);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* 카드 위에 올리면 살짝 떠오르고, 카드 어디를 눌러도 상세 페이지로 이동 */
+.card:hover,
+.card:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--ink);
+  box-shadow: 0 14px 28px -18px rgba(23, 32, 51, 0.55);
+}
+
+.cardTitle a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+}
+
+.cardFoot a {
+  position: relative;
+  z-index: 1;
+}
+
+.card:hover .cardFoot a {
+  text-decoration-thickness: 2px;
 }
 
 .cardCourse,
@@ -627,6 +661,14 @@
   padding: 14px 0;
   border-bottom: 1px solid var(--line);
   min-width: 0;
+  transition:
+    padding-left 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.repos li:hover {
+  padding-left: 10px;
+  border-bottom-color: var(--ink);
 }
 
 .repos a {

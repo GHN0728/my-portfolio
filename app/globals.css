@@ -135,9 +135,26 @@ section[id] {
   }
 }
 
+/* 스크롤 등장 효과 (components/Revealer.tsx가 reveal-ready를 붙인 뒤에만 숨김) */
+[data-reveal] {
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal-ready [data-reveal]:not([data-shown]) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
 @media print {
   .no-print {
     display: none !important;
+  }
+
+  .reveal-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

@@ -6,6 +6,7 @@ import GuestbookForm from "@/components/GuestbookForm";
 import ProjectExplorer from "@/components/ProjectExplorer";
 import SecurityLab from "@/components/lab/SecurityLab";
 import ContactActions from "@/components/ContactActions";
+import AttackPath from "@/components/AttackPath";
 import styles from "./page.module.css";
 
 // 방명록이 바로 반영되도록 요청마다 DB에서 새로 읽음
@@ -74,7 +75,7 @@ export default async function Home() {
       </section>
 
       {/* ---------- 소개 ---------- */}
-      <section id="about" className={styles.section}>
+      <section id="about" data-reveal className={styles.section}>
         <h2 className={styles.h2}>소개</h2>
         <div className={styles.prose}>
           {profile.about.map((text) => (
@@ -84,12 +85,12 @@ export default async function Home() {
       </section>
 
       {/* ---------- 클라우드 ---------- */}
-      <section id="cloud" className={styles.section}>
+      <section id="cloud" data-reveal className={styles.section}>
         <h2 className={styles.h2}>클라우드 보안</h2>
         <div className={styles.cloud}>
           <p className={styles.notice}>S.C.P 동아리 세미나에서 발표한 내용입니다.</p>
           {profile.cloud.seminars.map((s) => (
-            <article key={s.title} className={styles.seminar}>
+            <article key={s.title} className={styles.seminar} data-reveal>
               <header className={styles.projectHead}>
                 <h3 className={styles.cardTitle}>{s.title}</h3>
                 <p>{s.lead}</p>
@@ -100,19 +101,26 @@ export default async function Home() {
                 </ul>
               </header>
 
+              {s.flow && (
+                <div className={styles.block}>
+                  <h4 className={styles.h4}>{s.flowTitle}</h4>
+                  <ol
+                    className={styles.steps}
+                    style={{ "--steps": s.flow.length } as CSSProperties}
+                  >
+                    {s.flow.map((step) => (
+                      <li key={step.title}>
+                        <strong>{step.title}</strong>
+                        <span>{step.body}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+
               <div className={styles.block}>
-                <h4 className={styles.h4}>{s.flowTitle}</h4>
-                <ol
-                  className={styles.steps}
-                  style={{ "--steps": s.flow.length } as CSSProperties}
-                >
-                  {s.flow.map((step) => (
-                    <li key={step.title}>
-                      <strong>{step.title}</strong>
-                      <span>{step.body}</span>
-                    </li>
-                  ))}
-                </ol>
+                <h4 className={styles.h4}>공격 과정 따라가 보기</h4>
+                <AttackPath id={s.attackPath} />
               </div>
 
               {s.results && (
@@ -187,7 +195,7 @@ export default async function Home() {
       </section>
 
       {/* ---------- 기술 ---------- */}
-      <section id="skills" className={styles.section}>
+      <section id="skills" data-reveal className={styles.section}>
         <h2 className={styles.h2}>기술</h2>
         <div className={styles.skillsBody}>
           <p className={styles.notice}>프로젝트와 실습에서 직접 써 본 것만 적었습니다.</p>
@@ -209,20 +217,20 @@ export default async function Home() {
       </section>
 
       {/* ---------- 프로젝트 ---------- */}
-      <section id="project" className={styles.section}>
+      <section id="project" data-reveal className={styles.section}>
         <h2 className={styles.h2}>프로젝트</h2>
         <ProjectExplorer projects={projects} />
       </section>
 
       {/* ---------- 보안 실습실 ---------- */}
-      <section id="lab" className={`${styles.section} no-print`}>
+      <section id="lab" data-reveal className={`${styles.section} no-print`}>
         <h2 className={styles.h2}>보안 실습실</h2>
         <SecurityLab />
       </section>
 
       {/* ---------- GitHub ---------- */}
       {repos.length > 0 && (
-        <section id="repos" className={`${styles.section} no-print`}>
+        <section id="repos" data-reveal className={`${styles.section} no-print`}>
           <h2 className={styles.h2}>GitHub 저장소</h2>
           <ul className={styles.repos}>
             {repos.map((r) => (
@@ -245,7 +253,7 @@ export default async function Home() {
 
       {/* ---------- 이력 (data/profile.ts의 timeline을 채우면 나타남) ---------- */}
       {profile.timeline.length > 0 && (
-        <section id="timeline" className={styles.section}>
+        <section id="timeline" data-reveal className={styles.section}>
           <h2 className={styles.h2}>이력</h2>
           <ol className={styles.timeline}>
             {profile.timeline.map((t) => (
@@ -262,7 +270,7 @@ export default async function Home() {
       )}
 
       {/* ---------- 방명록 (MongoDB) ---------- */}
-      <section id="guestbook" className={`${styles.section} no-print`}>
+      <section id="guestbook" data-reveal className={`${styles.section} no-print`}>
         <h2 className={styles.h2}>방명록</h2>
         <div className={styles.guestbook}>
           <p className={styles.prose}>
@@ -298,7 +306,7 @@ export default async function Home() {
       </section>
 
       {/* ---------- 연락처 ---------- */}
-      <section id="contact" className={styles.section}>
+      <section id="contact" data-reveal className={styles.section}>
         <h2 className={styles.h2}>연락처</h2>
         <div className={styles.contact}>
           <dl className={styles.projectMeta}>

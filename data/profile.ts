@@ -38,6 +38,7 @@ export const profile = {
         title: "S3는 어떻게 새는가",
         lead: "S3 접근 제어와 노출 경로를 이론, 실습, 사례로 분석했습니다.",
         tools: ["AWS S3", "IAM", "EC2", "AWS CLI"],
+        attackPath: "s3" as const,
         flowTitle: "S3가 노출되는 세 가지 경로",
         flow: [
           { title: "외부 공개", body: "정책이나 ACL 설정으로 버킷과 객체가 의도치 않게 공개된다." },
@@ -71,13 +72,7 @@ export const profile = {
         title: "IAM 권한 상승 공격 실습과 탐지",
         lead: "CloudGoat 환경에서 조회 전용 계정이 관리자 권한을 얻는 과정을 재현하고, 원인과 방어, 탐지까지 분석했습니다.",
         tools: ["AWS IAM", "CloudGoat", "AWS CLI", "CloudTrail"],
-        flowTitle: "공격 흐름 (iam_privesc_by_rollback)",
-        flow: [
-          { title: "권한 확인", body: "공격 전에는 S3 조회가 AccessDenied. 조회 권한과 기본 버전 변경 권한만 있었다." },
-          { title: "과거 버전 열람", body: "내 계정에 붙은 정책의 v1~v5를 차례로 열어 본다." },
-          { title: "관리자 버전 발견", body: "방치된 v3에서 Action과 Resource가 모두 *인 내용을 찾는다." },
-          { title: "롤백으로 탈취", body: "SetDefaultPolicyVersion으로 기본 버전을 v3으로 바꿔 관리자가 된다." },
-        ],
+        attackPath: "iam" as const,
         cases: [
           "CloudTrail 로그로 공격을 다시 추적: 읽기 이벤트 사이에서 변경 이벤트 SetDefaultPolicyVersion이 결정적 흔적임을 확인",
         ],

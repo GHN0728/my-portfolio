@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { headers } from 'next/headers'
 import { profile } from '@/data/profile'
 import SiteHeader from '@/components/SiteHeader'
+import Revealer from '@/components/Revealer'
 import styles from '@/components/Site.module.css'
 import './globals.css'
 
@@ -51,6 +52,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           hasTimeline={profile.timeline.length > 0}
         />
         <main id="main">{children}</main>
+        <Revealer />
         <footer className={`${styles.footer} no-print`}>
           <div className={styles.footerInner}>
             <p>© 2026 {profile.name}</p>
