@@ -104,15 +104,7 @@ export const profile = {
 
   // 자격증, 교육, 대회, 동아리 등을 채우면 '이력' 구역이 나타납니다 (최신순으로 적어 주세요)
   // 예: { period: '2026.06', kind: '자격증', title: '정보처리기능사', detail: '한국산업인력공단' }
-  timeline: [
-    {
-      period: "2026.11",
-      kind: "팀 프로젝트",
-      title: "비밀번호 보안 점검 + 관리 도구 (보안프로그래밍)",
-      detail:
-        "5명이 기능을 나눠 만든 파이썬 터미널 프로그램. 비밀번호 강도 측정, 유출 목록 비교, 마스터 비밀번호 로그인, secrets 기반 비밀번호 생성을 외부 라이브러리 없이 구현했다. 팀장으로 메뉴 화면(TUI)과 로그인 흐름, 파일끼리 주고받는 함수 약속 정리, 팀원 Pull Request 검토와 main 통합을 맡았다.",
-    },
-  ] as TimelineItem[],
+  timeline: [] as TimelineItem[],
 
   // 'GitHub 저장소' 구역에서 숨길 저장소 이름
   hiddenRepos: [] as string[],
