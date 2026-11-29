@@ -6,6 +6,7 @@ import GuestbookForm from "@/components/GuestbookForm";
 import ProjectExplorer from "@/components/ProjectExplorer";
 import ContactActions from "@/components/ContactActions";
 import AttackPath from "@/components/AttackPath";
+import CloudArt from "@/components/CloudArt";
 import styles from "./page.module.css";
 
 // 방명록이 바로 반영되도록 요청마다 DB에서 새로 읽음
@@ -43,10 +44,6 @@ export default async function Home() {
               <dd>{profile.department}</dd>
             </div>
             <div>
-              <dt>학번</dt>
-              <dd>{profile.studentId}</dd>
-            </div>
-            <div>
               <dt>관심 분야</dt>
               <dd>{profile.interest}</dd>
             </div>
@@ -66,7 +63,7 @@ export default async function Home() {
           <h2 id="focus-title" className={styles.focusTitle}>
             {profile.interest}
           </h2>
-          <p>{profile.cloud.summary}</p>
+          <CloudArt />
           <a href="#cloud" className={`${styles.focusLink} no-print`}>
             공부하는 내용 보기 →
           </a>

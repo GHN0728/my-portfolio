@@ -1,0 +1,68 @@
+.art {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: 8px auto 4px;
+  overflow: visible;
+}
+
+.cloud {
+  fill: color-mix(in srgb, var(--log-pass) 8%, transparent);
+  stroke: var(--log-text);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.shield path:first-child {
+  fill: color-mix(in srgb, var(--log-pass) 22%, transparent);
+  stroke: var(--log-pass);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.shield rect {
+  fill: var(--log-pass);
+}
+
+.shield path:last-child {
+  stroke: var(--log-pass);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.node {
+  fill: none;
+  stroke: var(--log-dim);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.node text {
+  fill: var(--log-dim);
+  stroke: none;
+  font-size: 12px;
+  text-anchor: middle;
+}
+
+.links path {
+  fill: none;
+  stroke: var(--log-pass);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+  opacity: 0.8;
+  animation: flow 1.6s linear infinite;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .links path {
+    animation: none;
+  }
+}
