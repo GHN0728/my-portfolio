@@ -4,7 +4,6 @@ import { getGuestbook, getProjects } from "@/lib/data";
 import { getRepos } from "@/lib/github";
 import GuestbookForm from "@/components/GuestbookForm";
 import ProjectExplorer from "@/components/ProjectExplorer";
-import SecurityLab from "@/components/lab/SecurityLab";
 import ContactActions from "@/components/ContactActions";
 import AttackPath from "@/components/AttackPath";
 import styles from "./page.module.css";
@@ -56,8 +55,8 @@ export default async function Home() {
             <a href="#project" className={styles.button}>
               프로젝트 보기
             </a>
-            <a href="#lab" className={styles.buttonQuiet}>
-              보안 실습실 써 보기
+            <a href="#contact" className={styles.buttonQuiet}>
+              연락하기
             </a>
           </p>
         </div>
@@ -220,12 +219,6 @@ export default async function Home() {
       <section id="project" data-reveal className={styles.section}>
         <h2 className={styles.h2}>프로젝트</h2>
         <ProjectExplorer projects={projects} />
-      </section>
-
-      {/* ---------- 보안 실습실 ---------- */}
-      <section id="lab" data-reveal className={`${styles.section} no-print`}>
-        <h2 className={styles.h2}>보안 실습실</h2>
-        <SecurityLab />
       </section>
 
       {/* ---------- GitHub ---------- */}

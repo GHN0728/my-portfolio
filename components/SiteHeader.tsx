@@ -16,7 +16,6 @@ export default function SiteHeader({ name, github, hasTimeline }: Props) {
     { id: 'cloud', label: '클라우드 보안' },
     { id: 'skills', label: '기술' },
     { id: 'project', label: '프로젝트' },
-    { id: 'lab', label: '보안 실습실' },
     ...(hasTimeline ? [{ id: 'timeline', label: '이력' }] : []),
     { id: 'guestbook', label: '방명록' },
     { id: 'contact', label: '연락처' },

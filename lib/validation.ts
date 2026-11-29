@@ -1,4 +1,4 @@
-/* 방명록 입력 검사. 서버 API와 보안 실습실의 입력값 검사기가 같은 함수를 쓴다. */
+/* 방명록 입력 검사 (서버 API에서 사용) */
 
 /** 문자열만 받아 제어문자를 지우고 길이를 확인한다. 통과하지 못하면 null */
 export function cleanText(value: unknown, max: number): string | null {
