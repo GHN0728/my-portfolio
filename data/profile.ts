@@ -17,7 +17,7 @@ export const profile = {
   github: "https://github.com/GHN0728",
   // 공개해도 괜찮은 이메일만 넣으세요
   email: "gim29771@gmail.com",
-  siteUrl: "https://my-portfolio-ten-rho-84.vercel.app",
+  siteUrl: "https://my-portfolio-inky-alpha-13.vercel.app",
 
   interest: "클라우드 보안",
 

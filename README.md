@@ -2,7 +2,7 @@
 
 정보보호학 전공 김현빈의 개인 포트폴리오 사이트입니다.
 
-- 배포 주소: (https://my-portfolio-ten-rho-84.vercel.app/)
+- 배포 주소: (https://my-portfolio-inky-alpha-13.vercel.app/)
 
 ## 소개
 
